@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>No.37 解答ワークシート（薬袋方式）</title>
+<style>
+  :root{
+    --ink:#222; --sub:#555; --rule:#e5ddd2;
+    --maroon:#7a1f1c; --blue:#2563eb; --green:#059669;
+    --orange:#d97706; --red:#dc2626; --gray:#888;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:#f4f1ea;
+    font-family:'Hiragino Mincho ProN','Yu Mincho',serif;
+    color:var(--ink); -webkit-text-size-adjust:100%;
+    padding:24px 14px;
+  }
+  .sheet{
+    max-width:840px; margin:0 auto; background:#fff;
+    border-radius:10px; box-shadow:0 2px 14px rgba(0,0,0,.10);
+    padding:30px 34px 38px;
+  }
+  header{
+    display:flex; align-items:baseline; justify-content:space-between;
+    border-bottom:2px solid var(--maroon); padding-bottom:10px; margin-bottom:14px;
+  }
+  header h1{font-size:24px; color:var(--maroon); margin:0; font-weight:700;}
+  header .tag{font-size:13px; color:#999;}
+  .legend{font-size:13.5px; display:flex; flex-wrap:wrap; gap:16px; margin-bottom:18px;}
+  .legend .b{color:var(--blue);} .legend .g{color:var(--green);}
+  .legend .o{color:var(--orange);} .legend .r{color:var(--red);} .legend .k{color:var(--gray);}
+  .sec{font-size:15px; color:var(--maroon); font-weight:700; margin:22px 0 10px;}
+  hr{border:none; border-top:1px solid var(--rule); margin:22px 0;}
+
+  /* 構造 */
+  .struct{font-size:25px; line-height:1.35; letter-spacing:.5px;}
+  .struct .row{margin:6px 0 16px; position:relative;}
+  .nc{color:var(--blue);}                 /* 名詞節括弧 */
+  .ac{color:var(--green);}                /* 形容詞句括弧 */
+  .adv{color:var(--orange);}              /* 副詞句括弧 */
+  .gap{color:var(--gray); font-size:.75em; vertical-align:.1em;}
+  .vmark{font-size:.62em; font-weight:700; vertical-align:.15em; margin:0 2px;}
+  .v-white{color:var(--orange);} .v-black{color:var(--red);}
+  .note{display:block; font-size:13px; color:var(--gray); margin-top:2px; letter-spacing:0;}
+
+  /* 語彙（大きめ） */
+  .vocab{font-size:19px; line-height:1.55;}
+  .vocab .item{margin:0 0 14px;}
+  .vocab b{font-weight:700;}
+  .vocab .sub{display:block; font-size:17px; color:var(--sub); margin-top:2px;}
+
+  .key{font-size:17px; line-height:1.7;}
+  .key b{font-weight:700;} .key .red{color:var(--red);} .key .blue{color:var(--blue);}
+  .ja{font-size:19px; line-height:1.7; color:#1a1a1a;}
+
+  /* ナビ */
+  .nav{display:flex; justify-content:space-between; gap:10px; max-width:840px; margin:16px auto 0;}
+  .nav a{flex:1; text-align:center; padding:13px 0; border-radius:10px; text-decoration:none;
+    font-size:15.5px; font-weight:700; background:#fff; color:var(--maroon);
+    box-shadow:0 1px 4px rgba(0,0,0,.08); border:1.5px solid var(--rule);}
+  .nav a:hover{background:#f6efe6;}
+  .nav a.home{flex:0 0 32%;}
+  .nav a.disabled{color:#cfcabf; pointer-events:none; background:#faf8f4; box-shadow:none;}
+
+
+  /* 音声 */
+  .audio{margin:0 0 16px;}
+  .audio .speak-btn{display:inline-flex; align-items:center; gap:6px; background:var(--maroon);
+    color:#fff; border:none; border-radius:24px; padding:10px 20px; font-size:15px; font-weight:700;
+    cursor:pointer; font-family:inherit; box-shadow:0 2px 6px rgba(0,0,0,.18); transition:all .15s;}
+  .audio .speak-btn:hover{background:#651a17; transform:translateY(-1px);}
+  .audio .speak-btn.speaking{background:#a23; animation:pulse 1.2s infinite;}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(162,34,34,.5)}50%{box-shadow:0 0 0 12px rgba(162,34,34,0)}}
+  .voice-control{display:flex; align-items:center; gap:8px; margin-top:10px; flex-wrap:wrap;
+    padding:8px 12px; background:#faf4ec; border-radius:8px; font-size:12px;}
+  .voice-control label{color:var(--maroon); font-weight:700;}
+  .voice-control select{flex:1; min-width:160px; padding:6px 8px; border:1px solid var(--rule);
+    border-radius:5px; background:#fff; font-family:inherit; font-size:12px;}
+  .voice-control input[type=range]{width:90px;}
+  .voice-control .rate-val{font-weight:700; color:var(--maroon); min-width:40px; text-align:right;}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <header>
+    <h1>No.37　解答ワークシート</h1>
+    <span class="tag">薬袋方式 構造解析</span>
+  </header>
+
+  <div class="legend">
+    <span class="b">[ ] 名詞節</span>
+    <span class="g">&lt; &gt; 形容詞</span>
+    <span class="o">( ) 副詞</span>
+    <span class="o">①白丸=述語動詞</span>
+    <span class="r">❷黒丸=大黒柱</span>
+    <span class="k">▲=gap</span>
+  </div>
+
+  
+
+
+<div class="audio">
+  <button class="speak-btn" data-speak="As Western people consider directness and honest expression of their opinions more important, they tend to express their ideas more clearly. Even though quarrels occasionally arise, they do not affect human relationships except in extreme cases.">🔊 英文を読み上げ</button>
+  <div class="voice-control">
+    <label for="voiceSelect">音声</label>
+    <select id="voiceSelect"><option>読み込み中...</option></select>
+    <label for="rateSlider">速度</label>
+    <input type="range" id="rateSlider" min="0.6" max="1.2" step="0.05" value="0.92">
+    <span class="rate-val" id="rateVal">0.92×</span>
+  </div>
+</div>
+<script>
+(function(){
+  let currentSpeakBtn=null, allVoices=[], chosenVoice=null, currentRate=0.92;
+  const VOICE_PRIORITY=[
+    /Ava \(Premium\)/i,/Ava \(Enhanced\)/i,/Allison \(Premium\)/i,/Allison \(Enhanced\)/i,
+    /Samantha \(Premium\)/i,/Samantha \(Enhanced\)/i,/Microsoft Aria.*Online.*Neural/i,
+    /Microsoft.*Neural/i,/Google US English/i,/Google UK English Female/i,
+    /Samantha/i,/Ava/i,/Allison/i,/Karen/i,/Daniel/i,/Alex/i,
+  ];
+  function loadVoices(){
+    allVoices=speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.toLowerCase().startsWith('en'));
+    if(allVoices.length===0) return;
+    let bestIdx=-1,bestScore=999;
+    allVoices.forEach((v,i)=>{
+      for(let p=0;p<VOICE_PRIORITY.length;p++){
+        if(VOICE_PRIORITY[p].test(v.name)&&p<bestScore){bestScore=p;bestIdx=i;break;}
+      }
+    });
+    if(bestIdx===-1) bestIdx=0;
+    chosenVoice=allVoices[bestIdx];
+    const sel=document.getElementById('voiceSelect'); sel.innerHTML='';
+    allVoices.forEach((v,i)=>{
+      const pre=/(Premium|Enhanced|Neural|Google|Online)/i.test(v.name);
+      const opt=document.createElement('option');
+      opt.value=i; opt.textContent=v.name+(pre?' ⭐':'');
+      if(i===bestIdx) opt.selected=true; sel.appendChild(opt);
+    });
+  }
+  if('speechSynthesis' in window){ loadVoices(); speechSynthesis.onvoiceschanged=loadVoices; }
+  document.getElementById('voiceSelect').addEventListener('change',e=>{
+    const idx=parseInt(e.target.value); if(!isNaN(idx)&&allVoices[idx]) chosenVoice=allVoices[idx];
+  });
+  const rateSlider=document.getElementById('rateSlider'), rateVal=document.getElementById('rateVal');
+  rateSlider.addEventListener('input',e=>{ currentRate=parseFloat(e.target.value); rateVal.textContent=currentRate.toFixed(2)+'×'; });
+  function speak(text,btn){
+    if(!('speechSynthesis' in window)) return;
+    speechSynthesis.cancel();
+    if(currentSpeakBtn) currentSpeakBtn.classList.remove('speaking');
+    if(currentSpeakBtn===btn){ currentSpeakBtn=null; return; }
+    const u=new SpeechSynthesisUtterance(text);
+    u.lang='en-US'; u.rate=currentRate; u.pitch=1.0; u.volume=1.0;
+    if(chosenVoice) u.voice=chosenVoice;
+    u.onend=()=>{ btn.classList.remove('speaking'); currentSpeakBtn=null; };
+    u.onerror=()=>{ btn.classList.remove('speaking'); currentSpeakBtn=null; };
+    btn.classList.add('speaking'); currentSpeakBtn=btn; speechSynthesis.speak(u);
+  }
+  document.querySelectorAll('[data-speak]').forEach(btn=>{
+    btn.addEventListener('click',()=>speak(btn.dataset.speak,btn));
+  });
+  window.addEventListener('pagehide',()=>{ try{speechSynthesis.cancel();}catch(e){} });
+})();
+</script>
+<div class="sec">① 構造（薬袋記号）</div>
+  <div class="struct">
+    <div class="row">
+      <span class="adv">(</span> As Western people consider<span class="vmark v-white">⑤</span>
+      directness and honest expression … more important <span class="adv">)</span> ,
+      <span class="note">As＝理由・様態の副詞節（consider O C＝⑤ SVOC）／節全体が副詞（橙）</span>
+    </div>
+    <div class="row">
+      they tend<span class="vmark v-black">❷</span> to express their ideas more clearly .
+      <span class="note">第1文の主節。大黒柱は tend（❷ SV）。to express＝名詞用法の不定詞（tend to do）</span>
+    </div>
+    <div class="row">
+      <span class="adv">(</span> Even though quarrels occasionally arise<span class="vmark v-white">①</span> <span class="adv">)</span> ,
+      <span class="note">Even though＝譲歩の副詞節（① SV）／節全体が副詞（橙）</span>
+    </div>
+    <div class="row">
+      they do not affect<span class="vmark v-black">❸</span> human relationships
+      <span class="adv">(</span> except in extreme cases <span class="adv">)</span> .
+      <span class="note">第2文の主節。大黒柱は affect（❸ SVO、do not で否定）</span>
+    </div>
+  </div>
+
+  <hr>
+
+  <div class="sec">② 語彙</div>
+  <div class="vocab">
+    <div class="item">
+      <b>consider O C</b>　「O を C だと考える」〔⑤ SVOC〕。
+      <span class="sub">ここでは O＝directness and honest expression、C＝more important。</span>
+    </div>
+    <div class="item">
+      <b>tend to do</b>　「～する傾向がある」。
+      <span class="sub">to express … を伴い「自分の考えをより明確に表現しがちだ」。</span>
+    </div>
+    <div class="item">
+      <b>except in extreme cases</b>　「極端な場合を除いて」。
+      <span class="sub">affect を限定する副詞句。except は前置詞・接続詞両用。</span>
+    </div>
+  </div>
+
+  <hr>
+
+  <div class="sec">③ 最重要構造</div>
+  <div class="key">
+    2文構成。第1文＝<b>As 副詞節（理由・比例）</b>＋主節 <b class="red">tend</b>（❷）。第2文＝<b>Even though 譲歩節</b>＋主節 <b class="red">affect</b>（❸、do not で否定）。<br>
+    従属節（As 節・Even though 節）はすべて白丸、主節動詞のみ黒丸。
+  </div>
+
+  <hr>
+
+  <div class="sec">④ 和訳</div>
+  <div class="ja">
+    欧米人は率直さや自分の意見を正直に表現することをより重要だと考えるので、自分の考えをより明確に表現する傾向がある。<br>
+    たとえ時おり口論が起こっても、それが人間関係に影響を及ぼすことは、極端な場合を除いてない。
+  </div>
+</div>
+
+<nav class="nav">
+  <a class="prev" href="No36.html">← 前</a>
+  <a class="home" href="index.html">■ 一覧</a>
+  <a class="next" href="No38.html">後 →</a>
+</nav>
+</body>
+</html>

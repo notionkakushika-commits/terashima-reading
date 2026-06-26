@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>寺島よしき Intensive Reading 解答集</title>
+<style>
+  :root{--maroon:#7a1f1c; --ink:#2a2a2a; --rule:#e5ddd2; --done:#0a7d4f; --todo:#bbb;}
+  *{box-sizing:border-box;}
+  body{margin:0; background:#f4f1ea; color:var(--ink);
+    font-family:'Hiragino Mincho ProN','Yu Mincho',serif; padding:26px 14px;}
+  .wrap{max-width:760px; margin:0 auto;}
+  header{border-bottom:2px solid var(--maroon); padding-bottom:12px; margin-bottom:8px;}
+  h1{font-size:23px; color:var(--maroon); margin:0;}
+  .sub{font-size:13.5px; color:#888; margin-top:6px;}
+  .prog{font-size:13.5px; color:#666; margin:14px 2px 18px;}
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(86px,1fr)); gap:10px;}
+  a.cell, span.cell{
+    display:flex; align-items:center; justify-content:center;
+    height:58px; border-radius:10px; text-decoration:none; font-size:17px; font-weight:700;
+    background:#fff; box-shadow:0 1px 4px rgba(0,0,0,.08); border:1.5px solid var(--rule);
+  }
+  a.cell{color:var(--maroon); border-color:var(--done);}
+  a.cell:hover{background:#eafaf2;}
+  span.cell{color:var(--todo); background:#faf8f4;}
+  .dot{font-size:11px; margin-left:4px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>寺島よしき Intensive Reading ／ 解答集</h1>
+  </header>
+  <div class="sub">薬袋方式 構造解析 × 語彙 × 和訳（1問1ファイル）</div>
+  <div class="prog" id="prog">作成済み 50 / 50</div>
+  <div class="grid" id="grid"></div>
+</div>
+<script>
+  // 作成済みの番号をここに追加していく
+  const DONE = new Set(Array.from({length:50},(_,i)=>i+1));
+  const grid = document.getElementById('grid');
+  for(let n=1;n<=50;n++){
+    const id = String(n).padStart(2,'0');
+    const label = 'No.'+n;
+    if(DONE.has(n)){
+      const a=document.createElement('a');
+      a.className='cell'; a.href='No'+id+'.html'; a.textContent=label;
+      grid.appendChild(a);
+    }else{
+      const s=document.createElement('span');
+      s.className='cell'; s.textContent=label;
+      grid.appendChild(s);
+    }
+  }
+  document.getElementById('prog').textContent='作成済み '+DONE.size+' / 50';
+</script>
+</body>
+</html>
