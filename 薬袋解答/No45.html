@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>No.45 解答ワークシート（薬袋方式）</title>
+<style>
+  :root{
+    --ink:#222; --sub:#555; --rule:#e5ddd2;
+    --maroon:#7a1f1c; --blue:#2563eb; --green:#059669;
+    --orange:#d97706; --red:#dc2626; --gray:#888;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:#f4f1ea;
+    font-family:'Hiragino Mincho ProN','Yu Mincho',serif;
+    color:var(--ink); -webkit-text-size-adjust:100%;
+    padding:24px 14px;
+  }
+  .sheet{
+    max-width:840px; margin:0 auto; background:#fff;
+    border-radius:10px; box-shadow:0 2px 14px rgba(0,0,0,.10);
+    padding:30px 34px 38px;
+  }
+  header{
+    display:flex; align-items:baseline; justify-content:space-between;
+    border-bottom:2px solid var(--maroon); padding-bottom:10px; margin-bottom:14px;
+  }
+  header h1{font-size:24px; color:var(--maroon); margin:0; font-weight:700;}
+  header .tag{font-size:13px; color:#999;}
+  .legend{font-size:13.5px; display:flex; flex-wrap:wrap; gap:16px; margin-bottom:18px;}
+  .legend .b{color:var(--blue);} .legend .g{color:var(--green);}
+  .legend .o{color:var(--orange);} .legend .r{color:var(--red);} .legend .k{color:var(--gray);}
+  .sec{font-size:15px; color:var(--maroon); font-weight:700; margin:22px 0 10px;}
+  hr{border:none; border-top:1px solid var(--rule); margin:22px 0;}
+
+  /* 構造 */
+  .struct{font-size:25px; line-height:1.35; letter-spacing:.5px;}
+  .struct .row{margin:6px 0 16px; position:relative;}
+  .nc{color:var(--blue);}                 /* 名詞節括弧 */
+  .ac{color:var(--green);}                /* 形容詞句括弧 */
+  .adv{color:var(--orange);}              /* 副詞句括弧 */
+  .gap{color:var(--gray); font-size:.75em; vertical-align:.1em;}
+  .vmark{font-size:.62em; font-weight:700; vertical-align:.15em; margin:0 2px;}
+  .v-white{color:var(--orange);} .v-black{color:var(--red);}
+  .note{display:block; font-size:13px; color:var(--gray); margin-top:2px; letter-spacing:0;}
+
+  /* 語彙（大きめ） */
+  .vocab{font-size:19px; line-height:1.55;}
+  .vocab .item{margin:0 0 14px;}
+  .vocab b{font-weight:700;}
+  .vocab .sub{display:block; font-size:17px; color:var(--sub); margin-top:2px;}
+
+  .key{font-size:17px; line-height:1.7;}
+  .key b{font-weight:700;} .key .red{color:var(--red);} .key .blue{color:var(--blue);}
+  .ja{font-size:19px; line-height:1.7; color:#1a1a1a;}
+
+  /* ナビ */
+  .nav{display:flex; justify-content:space-between; gap:10px; max-width:840px; margin:16px auto 0;}
+  .nav a{flex:1; text-align:center; padding:13px 0; border-radius:10px; text-decoration:none;
+    font-size:15.5px; font-weight:700; background:#fff; color:var(--maroon);
+    box-shadow:0 1px 4px rgba(0,0,0,.08); border:1.5px solid var(--rule);}
+  .nav a:hover{background:#f6efe6;}
+  .nav a.home{flex:0 0 32%;}
+  .nav a.disabled{color:#cfcabf; pointer-events:none; background:#faf8f4; box-shadow:none;}
+
+
+  /* 音声 */
+  .audio{margin:0 0 16px;}
+  .audio .speak-btn{display:inline-flex; align-items:center; gap:6px; background:var(--maroon);
+    color:#fff; border:none; border-radius:24px; padding:10px 20px; font-size:15px; font-weight:700;
+    cursor:pointer; font-family:inherit; box-shadow:0 2px 6px rgba(0,0,0,.18); transition:all .15s;}
+  .audio .speak-btn:hover{background:#651a17; transform:translateY(-1px);}
+  .audio .speak-btn.speaking{background:#a23; animation:pulse 1.2s infinite;}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(162,34,34,.5)}50%{box-shadow:0 0 0 12px rgba(162,34,34,0)}}
+  .voice-control{display:flex; align-items:center; gap:8px; margin-top:10px; flex-wrap:wrap;
+    padding:8px 12px; background:#faf4ec; border-radius:8px; font-size:12px;}
+  .voice-control label{color:var(--maroon); font-weight:700;}
+  .voice-control select{flex:1; min-width:160px; padding:6px 8px; border:1px solid var(--rule);
+    border-radius:5px; background:#fff; font-family:inherit; font-size:12px;}
+  .voice-control input[type=range]{width:90px;}
+  .voice-control .rate-val{font-weight:700; color:var(--maroon); min-width:40px; text-align:right;}
+
+  /* 指示語ボックス */
+  .refs{margin:14px 0 2px; padding:12px 16px; background:#fff7f4; border:1px solid #f0d9d0;
+    border-left:5px solid var(--maroon); border-radius:9px; font-size:15.5px; line-height:1.72; color:#3a3a3a;}
+  .refs .rh{display:block; font-size:12.5px; font-weight:700; color:var(--maroon); margin-bottom:4px; letter-spacing:.04em;}
+  .refs .red{color:var(--red);} .refs b{font-weight:700;}
+
+  /* 薬袋⇔登木 切替 */
+  .switch{display:flex; gap:8px; margin:12px 0 6px;}
+  .switch a, .switch span{flex:1; text-align:center; padding:9px 8px; border-radius:9px;
+    font-size:13.5px; font-weight:700; text-decoration:none; border:1.5px solid #e0ddd6; background:#fff;}
+  .switch .yk{color:#7a1f1c;} .switch .nb{color:#2d3a8c;}
+  .switch .active{background:#f6f1ea; border-color:currentColor;}
+  .switch a:hover{background:#f3f3f3;}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <header>
+    <h1>No.45　解答ワークシート</h1>
+    <span class="tag">薬袋方式 構造解析</span>
+  </header>
+  <div class="switch"><span class="yk active">薬袋｜構造</span><a class="nb" href="../セルフレクチャー/No45.html">登木｜意味・論理 →</a></div>
+
+
+  <div class="legend">
+    <span class="b">[ ] 名詞節</span>
+    <span class="g">&lt; &gt; 形容詞</span>
+    <span class="o">( ) 副詞</span>
+    <span class="o">①白丸=述語動詞</span>
+    <span class="r">❷黒丸=大黒柱</span>
+    <span class="k">▲=gap</span>
+  </div>
+
+  
+
+
+<div class="audio">
+  <button class="speak-btn" data-speak="Despite the increasing power of both manufacturers and retailers, it is the consumer who will drive the food supply chain in the future. Desirable as that is, it is hard to believe given present evidence.">🔊 英文を読み上げ</button>
+  <div class="voice-control">
+    <label for="voiceSelect">音声</label>
+    <select id="voiceSelect"><option>読み込み中...</option></select>
+    <label for="rateSlider">速度</label>
+    <input type="range" id="rateSlider" min="0.6" max="1.2" step="0.05" value="0.92">
+    <span class="rate-val" id="rateVal">0.92×</span>
+  </div>
+</div>
+<script>
+(function(){
+  let currentSpeakBtn=null, allVoices=[], chosenVoice=null, currentRate=0.92;
+  const VOICE_PRIORITY=[
+    /Ava \(Premium\)/i,/Ava \(Enhanced\)/i,/Allison \(Premium\)/i,/Allison \(Enhanced\)/i,
+    /Samantha \(Premium\)/i,/Samantha \(Enhanced\)/i,/Microsoft Aria.*Online.*Neural/i,
+    /Microsoft.*Neural/i,/Google US English/i,/Google UK English Female/i,
+    /Samantha/i,/Ava/i,/Allison/i,/Karen/i,/Daniel/i,/Alex/i,
+  ];
+  function loadVoices(){
+    allVoices=speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.toLowerCase().startsWith('en'));
+    if(allVoices.length===0) return;
+    let bestIdx=-1,bestScore=999;
+    allVoices.forEach((v,i)=>{
+      for(let p=0;p<VOICE_PRIORITY.length;p++){
+        if(VOICE_PRIORITY[p].test(v.name)&&p<bestScore){bestScore=p;bestIdx=i;break;}
+      }
+    });
+    if(bestIdx===-1) bestIdx=0;
+    chosenVoice=allVoices[bestIdx];
+    const sel=document.getElementById('voiceSelect'); sel.innerHTML='';
+    allVoices.forEach((v,i)=>{
+      const pre=/(Premium|Enhanced|Neural|Google|Online)/i.test(v.name);
+      const opt=document.createElement('option');
+      opt.value=i; opt.textContent=v.name+(pre?' ⭐':'');
+      if(i===bestIdx) opt.selected=true; sel.appendChild(opt);
+    });
+  }
+  if('speechSynthesis' in window){ loadVoices(); speechSynthesis.onvoiceschanged=loadVoices; }
+  document.getElementById('voiceSelect').addEventListener('change',e=>{
+    const idx=parseInt(e.target.value); if(!isNaN(idx)&&allVoices[idx]) chosenVoice=allVoices[idx];
+  });
+  const rateSlider=document.getElementById('rateSlider'), rateVal=document.getElementById('rateVal');
+  rateSlider.addEventListener('input',e=>{ currentRate=parseFloat(e.target.value); rateVal.textContent=currentRate.toFixed(2)+'×'; });
+  function speak(text,btn){
+    if(!('speechSynthesis' in window)) return;
+    speechSynthesis.cancel();
+    if(currentSpeakBtn) currentSpeakBtn.classList.remove('speaking');
+    if(currentSpeakBtn===btn){ currentSpeakBtn=null; return; }
+    const u=new SpeechSynthesisUtterance(text);
+    u.lang='en-US'; u.rate=currentRate; u.pitch=1.0; u.volume=1.0;
+    if(chosenVoice) u.voice=chosenVoice;
+    u.onend=()=>{ btn.classList.remove('speaking'); currentSpeakBtn=null; };
+    u.onerror=()=>{ btn.classList.remove('speaking'); currentSpeakBtn=null; };
+    btn.classList.add('speaking'); currentSpeakBtn=btn; speechSynthesis.speak(u);
+  }
+  document.querySelectorAll('[data-speak]').forEach(btn=>{
+    btn.addEventListener('click',()=>speak(btn.dataset.speak,btn));
+  });
+  window.addEventListener('pagehide',()=>{ try{speechSynthesis.cancel();}catch(e){} });
+})();
+</script>
+<div class="sec">① 構造（薬袋記号）</div>
+  <div class="struct">
+    <div class="row">
+      <span class="adv">(</span>Despite the increasing power
+      of both manufacturers and retailers<span class="adv">)</span>,
+      it is<span class="vmark v-black">❷</span> the consumer
+      <span class="note">第1文。Despite … は譲歩の副詞句（橙）。強調構文の is（❷）。</span>
+    </div>
+    <div class="row">
+      <span class="ac">&lt;</span> who <span class="gap">▲</span>
+      will drive<span class="vmark v-white">③</span> the food supply chain
+      <span class="adv">(</span>in the future<span class="adv">)</span> <span class="ac">&gt;</span>.
+      <span class="note">強調構文 it is X who …。who は the consumer を指す主格関係詞（drive の S に gap ▲）。</span>
+    </div>
+    <div class="row">
+      <span class="adv">(</span>Desirable as that is<span class="vmark v-white">②</span><span class="adv">)</span>,
+      it is<span class="vmark v-black">❷</span> hard
+      <span class="nc">[</span> to believe<span class="vmark v-white">③</span> <span class="nc">]</span>
+      <span class="adv">(</span>given present evidence<span class="vmark v-white">−③</span><span class="adv">)</span>.
+      <span class="note">第2文。Desirable as that is＝譲歩「そうであるのは望ましいが」。形式主語 it、真主語は to believe（青）。given … ＝分詞構文「〜を考えると」（橙・受身−③）。</span>
+    </div>
+  </div>
+
+  
+  <div class="refs"><span class="rh">指示語・先行詞</span><b class="red">that</b>（Desirable as that is の that）＝第1文の内容〔将来は消費者こそが食料供給網を動かすということ〕／<b class="red">it</b>（it is hard to believe の真主語は to believe だが、その believe の目的＝信じる中身）＝同じく「消費者が供給網を動かす」という見通し。なお第1文の <b>it is the consumer who …</b> の it は強調構文の形式上の it で、特定の名詞を指さない。
+  </div>
+
+  <hr>
+
+  <div class="sec">② 語彙</div>
+  <div class="vocab">
+    <div class="item">
+      <b>drive</b>　〔他動詞③〕〜を推進する・動かす・牽引する。
+      <span class="sub">drive the supply chain＝「供給網を動かす（主導権を握る）」。比喩的に「（流れを）駆動する」。</span>
+    </div>
+    <div class="item">
+      <b>Desirable as that is</b>　＝As that is desirable（譲歩）。
+      <span class="sub">補語＋as＋S＋V の語順で「Sは…ではあるが」。形容詞 Desirable を文頭に倒置した譲歩構文。＝Though that is desirable。</span>
+    </div>
+    <div class="item">
+      <b>given</b>　〔前置詞・分詞構文〕〜を考慮すると・〜を踏まえると。
+      <span class="sub">given present evidence＝「現状の証拠を踏まえると」。条件・前提を導く独立分詞構文。</span>
+    </div>
+  </div>
+
+  <hr>
+
+  <div class="sec">③ 最重要構造</div>
+  <div class="key">
+    第1文は強調構文 <b>it is <span class="red">the consumer</span> who will drive …</b>（「ほかでもなく消費者こそが…」）。<br>
+    第2文は <b>Desirable as that is</b>（譲歩「望ましくはあるが」）＋形式主語 <b class="red">it is hard</b> ＋真主語 <span class="blue">to believe</span>。
+    given present evidence は分詞構文で「現状の証拠を考えると（信じがたい）」と理由を添える。</div>
+
+  <hr>
+
+  <div class="sec">④ 和訳</div>
+  <div class="ja">メーカーと小売業者の双方が力を増しているにもかかわらず、将来、食料供給網を動かしていくのはほかならぬ消費者である。<br>そうあってほしいとは思うものの、現状の証拠を踏まえると、それは信じがたい。</div>
+</div>
+
+<nav class="nav">
+  <a class="prev" href="No44.html">← 前</a>
+  <a class="home" href="index.html">■ 一覧</a>
+  <a class="next" href="No46.html">後 →</a>
+</nav>
+</body>
+</html>
