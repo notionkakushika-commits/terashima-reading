@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>寺島IR 音読ダッシュボード</title>
+<style>
+  :root{--yellow:#c62828; --yellow-d:#9c1f1f; --yellow-l:#fdecec; --yellow-bg:#fff8f6;
+    --ink:#3a1612; --sub:#8a5a52; --rule:#f0cdc7; --card:#ffffff; --done:#1f9d55;}
+  *{box-sizing:border-box;}
+  body{margin:0; font-family:'Hiragino Mincho ProN','Yu Mincho',serif; color:var(--ink); background:var(--yellow-bg);}
+  header{background:linear-gradient(135deg,var(--yellow),var(--yellow-d)); color:#fff; padding:18px 20px 14px; box-shadow:0 2px 10px rgba(150,30,30,.25);}
+  header h1{margin:0; font-size:21px; letter-spacing:.02em;}
+  header .sub{font-size:12.5px; margin-top:3px; color:#ffd9d2;}
+  .wrap{max-width:880px; margin:0 auto; padding:0 16px 60px;}
+  .progress-box{background:var(--card); border:1px solid var(--rule); border-radius:12px; padding:14px 16px; margin:16px 0; box-shadow:0 1px 4px rgba(180,140,0,.08);}
+  .pbar{height:14px; background:var(--yellow-l); border-radius:8px; overflow:hidden; margin-top:8px;}
+  .pbar > div{height:100%; width:0; background:linear-gradient(90deg,var(--yellow),var(--done)); transition:width .3s;}
+  .pmeta{display:flex; justify-content:space-between; align-items:center; font-size:13px;}
+  .pmeta b{font-size:16px; color:var(--yellow-d);}
+  .voice-control{position:sticky; top:0; z-index:20; background:var(--yellow-l); border:1px solid var(--rule); border-radius:10px; padding:9px 12px; margin:12px 0 6px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:12.5px;}
+  .voice-control label{color:var(--yellow-d); font-weight:700;}
+  .voice-control select{flex:1; min-width:150px; padding:5px 7px; border:1px solid var(--rule); border-radius:6px; background:#fff; font-size:12px;}
+  .voice-control input[type=range]{width:96px;}
+  .rate-val{font-weight:700; color:var(--yellow-d); min-width:42px; text-align:right;}
+  .toolbar{display:flex; gap:8px; flex-wrap:wrap; margin:6px 0 14px;}
+  .toolbar button{border:1px solid var(--rule); background:#fff; color:var(--ink); border-radius:20px; padding:6px 14px; font-size:12.5px; cursor:pointer; font-family:inherit;}
+  .toolbar button.active{background:var(--yellow); border-color:var(--yellow-d); font-weight:700;}
+  .card{background:var(--card); border:1px solid var(--rule); border-left:5px solid var(--yellow); border-radius:12px; padding:14px 16px; margin:12px 0; box-shadow:0 1px 5px rgba(180,140,0,.07);}
+  .card.done{border-left-color:var(--done); background:#f6fff9;}
+  .card-head{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px;}
+  .ex-no{font-weight:800; color:var(--yellow-d); font-size:15px;}
+  .card.done .ex-no{color:var(--done);}
+  .en{font-size:19px; line-height:1.9; margin:2px 0; font-family:'Georgia','Times New Roman',serif;}
+  .sent{display:flex; align-items:flex-start; gap:8px; padding:5px 0;}
+  .sent .txt{flex:1;}
+  .mini{flex:none; border:none; background:var(--yellow-l); color:var(--yellow-d); border-radius:8px; width:34px; height:30px; font-size:15px; cursor:pointer; line-height:1;}
+  .mini:hover{background:var(--yellow);}
+  .mini.speaking{background:var(--yellow); animation:pulse 1.1s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.55;}}
+  .speak-btn{display:inline-flex; align-items:center; gap:6px; background:var(--yellow); color:#fff; border:none; border-radius:20px; padding:7px 15px; font-size:13px; font-weight:700; cursor:pointer; font-family:inherit;}
+  .speak-btn:hover{background:var(--yellow-d);}
+  .speak-btn.speaking{animation:pulse 1.1s infinite;}
+  .loop{display:inline-flex; align-items:center; gap:5px; font-size:12.5px; color:var(--sub); cursor:pointer; user-select:none;}
+  .loop input{width:16px; height:16px; accent-color:var(--yellow-d);}
+  .chk{display:inline-flex; align-items:center; gap:6px; font-size:13px; cursor:pointer; user-select:none; color:var(--sub);}
+  .chk input{width:18px; height:18px; accent-color:var(--done);}
+  .card-foot{display:flex; align-items:center; justify-content:space-between; margin-top:10px; gap:10px; flex-wrap:wrap;}
+  footer{text-align:center; color:var(--sub); font-size:12px; padding:24px 0;}
+  a.back{color:var(--yellow-d); font-size:12.5px; text-decoration:none; font-weight:700;}
+</style>
+</head>
+<body>
+<header>
+  <h1>寺島IR 音読ダッシュボード</h1>
+  <div class="sub">寺島よしき Intensive Reading ／ 全50題　音読トレーニング（繰り返し用）</div>
+</header>
+<div class="wrap">
+  <div style="margin:10px 0 0"><a class="back" href="index.html">← 学習ハブに戻る</a></div>
+
+  <div class="progress-box">
+    <div class="pmeta"><span>音読の進捗</span><span><b id="doneN">0</b> / 50 題</span></div>
+    <div class="pbar"><div id="pfill"></div></div>
+  </div>
+
+  <div class="voice-control">
+    <label for="voiceSelect">音声</label>
+    <select id="voiceSelect"><option>読み込み中...</option></select>
+    <label for="rateSlider">速度</label>
+    <input type="range" id="rateSlider" min="0.6" max="1.2" step="0.05" value="0.9">
+    <span class="rate-val" id="rateVal">0.90×</span>
+    <label class="loop"><input type="checkbox" id="loopChk"> リピート再生</label>
+  </div>
+
+  <div class="toolbar">
+    <button id="fAll" class="active">すべて表示</button>
+    <button id="fUndone">未読のみ</button>
+    <button id="reset">進捗リセット</button>
+  </div>
+
+  <div id="list"></div>
+</div>
+<footer>Web Speech APIで読み上げ ／ 進捗はこの端末に保存（繰り返し練習用）</footer>
+
+<script>
+const DATA = [{"n": 1, "sents": ["What counts is not so much what you have already done as what you will do."]}, {"n": 2, "sents": ["The great men of the past are one thing to the man in the street and another to those who make a detailed study of them, who seldom agree."]}, {"n": 3, "sents": ["Human beings accumulate a vast store of knowledge, more than any individual in the culture can read in a lifetime, let alone remember."]}, {"n": 4, "sents": ["How important a part sound plays in holidays is seldom acknowledged."]}, {"n": 5, "sents": ["Nations are bound to come into conflict over a variety of issues and through a variety of means, and the danger always exists that those conflicts will lead to violence."]}, {"n": 6, "sents": ["There is much controversy as to the extent to which the accumulation of information on computers constitutes an unreasonable invasion of privacy, and as to what safeguards should be introduced."]}, {"n": 7, "sents": ["Would you challenge the unfairness of any sort of discrimination that denies certain populations, based solely on skin color or disability, the realization of maximum potential and the right to participate in mainstream life?"]}, {"n": 8, "sents": ["The older a child is when he is exposed to a second language, the more work it is likely to require to learn the new language, and the more likely it is that the foreign accent will persist through life."]}, {"n": 9, "sents": ["Samuel Johnson once observed that no man was ever great by imitation.", "Perhaps no man was, but many have become rich in that way.", "Counterfeiting is a profitable business."]}, {"n": 10, "sents": ["Women in the 18th century wore elaborate, heavy wigs that restricted movement, and men wore wigs like large curtains covered with white powder.", "All this these people did to show wealth and status."]}, {"n": 11, "sents": ["At birth, the baby's senses are fully developed, but he does not have the capacity to recognize objects and people as such, nor is he aware of himself as a separate person."]}, {"n": 12, "sents": ["Dogs constantly ask for the long walks which old people are not always able to give them, much as they would like to."]}, {"n": 13, "sents": ["The dictionary does more than record; it also guides, and perhaps nearly dictates; it informs the users of the dictionary of the meanings generally attached to the words."]}, {"n": 14, "sents": ["It is very possible for us to be violently prejudiced against a person on first meeting him because there is something about him similar to something about another person whom we have previously known and disliked."]}, {"n": 15, "sents": ["Sometimes it is falsely assumed that everyone in the world thinks, feels, and acts pretty much the same and that it is only the outward appearances that make people different from one another."]}, {"n": 16, "sents": ["So amazing is the function of symbols that, for example, by using mathematical symbols we can solve all kinds of problems without weighing and counting actual objects."]}, {"n": 17, "sents": ["It may also be that it is the wide space between persons, common in the countryside, that explains why rural people are often less tense, more friendly, and better mannered than urban people."]}, {"n": 18, "sents": ["There is no doubt that language teaching is made relatively easier to some extent by a cleverly designed curriculum which makes use of a text that introduces new vocabulary and sentence structures at a reasonable rate and with adequate repetition."]}, {"n": 19, "sents": ["During the last century we humans have expanded our use of water to meet the needs of industry and agriculture so greatly that water scarcity is now threatening food supply, human health, and global ecosystems."]}, {"n": 20, "sents": ["For the Japanese, greetings are used not so much to create new human relationships as to protect and reaffirm already established ones, and they can be considered as a means to mutually confirm that the other party is still a friend."]}, {"n": 21, "sents": ["It is no wonder that it is claimed that we are entering a historical epoch when the image takes the place of the written word."]}, {"n": 22, "sents": ["Mankind are no more justified in silencing one person than he, even if he had the power, would be justified in silencing mankind."]}, {"n": 23, "sents": ["Manhattan has been compelled to expand skyward because of the absence of any other direction in which to grow."]}, {"n": 24, "sents": ["Strange as it may seem to Westerners who regard Japan as a mecca of modern technology, some 50,000 fortune-tellers, with tools like crystal balls, operate a booming industry."]}, {"n": 25, "sents": ["There is very little chance of something happening on the opposite side of the world directly affecting us here, but with globalization this is changing."]}, {"n": 26, "sents": ["What is happening in East Asia today may well have a huge impact on us in the future."]}, {"n": 27, "sents": ["I have always believed that a wise traveler never tries to visit every place in a country, but should always leave something, be it a museum, a landscape, or a restaurant, for the next trip."]}, {"n": 28, "sents": ["Not until the early nineteenth century was a method developed that allowed the average person to produce accurate pictures of people and objects."]}, {"n": 29, "sents": ["Human beings always seek happiness, and whatever tries to turn human heads in the opposite direction is denying human nature."]}, {"n": 30, "sents": ["To maintain the absurd claim that suffering is a good thing and pleasure is a bad thing is to be on the side of death against life, which unfortunately most people are, without realizing it."]}, {"n": 31, "sents": ["As long as human beings exist, there is fame, which is human weakness."]}, {"n": 32, "sents": ["An adult is ashamed of his fantasies and hides them from other people, but he cherishes them as his most intimate possession."]}, {"n": 33, "sents": ["At any rate, whatever the cause, students have lost the practice and the taste for reading."]}, {"n": 34, "sents": ["Since the interesting is by definition that which attracts more attention than the uninteresting, perhaps the former can be used to make manifest the latter."]}, {"n": 35, "sents": ["Think back to the last time you gave a little presentation in class.", "You may have felt a little nervous beforehand, but you were not so nervous that you fell apart."]}, {"n": 36, "sents": ["Poor is the person who cannot look forward to the future with the hope that he will become the person he would like to be."]}, {"n": 37, "sents": ["As Western people consider directness and honest expression of their opinions more important, they tend to express their ideas more clearly.", "Even though quarrels occasionally arise, they do not affect human relationships except in extreme cases."]}, {"n": 38, "sents": ["On March 11, 2011, a great earthquake struck Japan and caused a lot of damage.", "If a strong earthquake should occur here, a lot of people would have no place to escape to.", "But the day will soon come when we can predict earthquakes."]}, {"n": 39, "sents": ["The range and quality of human emotions are potentially the same for all human groups.", "It is in the course of growing up in a specific culture that the range is narrowed and shaped into one pattern."]}, {"n": 40, "sents": ["Were it not for the problem of sound, making television movies would be a pure joy, I have often thought."]}, {"n": 41, "sents": ["It is usually felt that one should not agree with another simply because one likes him.", "In practice, however, the rate of agreement and disagreement received by a person over a period of time reveals how well the person is liked."]}, {"n": 42, "sents": ["The health of a group of people is not largely affected by individual behaviors such as smoking, daily diet, and moderate exercise, by genetics, or by the use of health care."]}, {"n": 43, "sents": ["In countries where basic goods are readily available, people's life span depends on the hierarchical structure of their society, that is, the size of the gap between the rich and the poor."]}, {"n": 44, "sents": ["Latin became an international language throughout the Roman Empire, not because the Romans outnumbered the peoples they ruled, but because the Romans simply had the most power."]}, {"n": 45, "sents": ["Despite the increasing power of both manufacturers and retailers, it is the consumer who will drive the food supply chain in the future.", "Desirable as that is, it is hard to believe given present evidence."]}, {"n": 46, "sents": ["Young people these days do not seem to care what the government does or what defects there are in the social system."]}, {"n": 47, "sents": ["Only in the libraries of religious communities was reading possible, and so it came about that a young man with a desire to learn was obliged to enter the church if he wished to enjoy the few Latin works."]}, {"n": 48, "sents": ["Amphibians are very sensitive to changes in their habitat.", "If they cannot find the right conditions, they will not lay eggs."]}, {"n": 49, "sents": ["The number of websites, institutions, and treatments which promise to make those in middle age and beyond look and feel decades younger has been increasing."]}, {"n": 50, "sents": ["Almost every evening we see news items on environmental destruction followed by cheery commercials for luxury goods."]}];
+const STORE = 'terashima_ondoku_status';
+let done = JSON.parse(localStorage.getItem(STORE) || '{}');
+let filter = 'all';
+let loop = false;
+
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+function render(){
+  const list = document.getElementById('list'); list.innerHTML = '';
+  DATA.forEach(item=>{
+    const isDone = !!done[item.n];
+    if(filter==='undone' && isDone) return;
+    const full = item.sents.join(' ');
+    const card = document.createElement('div');
+    card.className = 'card' + (isDone?' done':'');
+    let sentsHtml = item.sents.map(s=>
+      `<div class="sent"><button class="mini" data-speak="${esc(s)}">🔊</button><span class="txt">${esc(s)}</span></div>`).join('');
+    card.innerHTML =
+      `<div class="card-head"><span class="ex-no">No.${item.n}</span>
+         <button class="speak-btn" data-speak="${esc(full)}">🔊 全文を読み上げ</button></div>
+       <div class="en">${sentsHtml}</div>
+       <div class="card-foot">
+         <label class="chk"><input type="checkbox" data-done="${item.n}" ${isDone?'checked':''}> 音読した</label>
+       </div>`;
+    list.appendChild(card);
+  });
+  bindSpeak(); updateProgress();
+}
+function updateProgress(){
+  const n = Object.values(done).filter(Boolean).length;
+  document.getElementById('doneN').textContent = n;
+  document.getElementById('pfill').style.width = (n/50*100)+'%';
+}
+
+let currentSpeakBtn=null, allVoices=[], chosenVoice=null, currentRate=0.9;
+const VOICE_PRIORITY=[
+  /Ava \(Premium\)/i,/Ava \(Enhanced\)/i,/Allison \(Premium\)/i,/Allison \(Enhanced\)/i,
+  /Samantha \(Premium\)/i,/Samantha \(Enhanced\)/i,/Microsoft Aria.*Online.*Neural/i,
+  /Microsoft.*Neural/i,/Google US English/i,/Google UK English Female/i,
+  /Samantha/i,/Ava/i,/Allison/i,/Karen/i,/Daniel/i,/Alex/i,
+];
+function loadVoices(){
+  allVoices=speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.toLowerCase().startsWith('en'));
+  if(allVoices.length===0) return;
+  let bestIdx=-1,bestScore=999;
+  allVoices.forEach((v,i)=>{for(let p=0;p<VOICE_PRIORITY.length;p++){if(VOICE_PRIORITY[p].test(v.name)&&p<bestScore){bestScore=p;bestIdx=i;break;}}});
+  if(bestIdx===-1) bestIdx=0;
+  chosenVoice=allVoices[bestIdx];
+  const sel=document.getElementById('voiceSelect'); sel.innerHTML='';
+  allVoices.forEach((v,i)=>{
+    const pre=/(Premium|Enhanced|Neural|Google|Online)/i.test(v.name);
+    const opt=document.createElement('option'); opt.value=i; opt.textContent=v.name+(pre?' ⭐':'');
+    if(i===bestIdx) opt.selected=true; sel.appendChild(opt);
+  });
+}
+if('speechSynthesis' in window){ loadVoices(); speechSynthesis.onvoiceschanged=loadVoices; }
+document.getElementById('voiceSelect').addEventListener('change',e=>{
+  const idx=parseInt(e.target.value); if(!isNaN(idx)&&allVoices[idx]) chosenVoice=allVoices[idx];
+});
+const rateSlider=document.getElementById('rateSlider'), rateVal=document.getElementById('rateVal');
+rateSlider.addEventListener('input',e=>{ currentRate=parseFloat(e.target.value); rateVal.textContent=currentRate.toFixed(2)+'×'; });
+document.getElementById('loopChk').addEventListener('change',e=>{ loop=e.target.checked; });
+function speak(text,btn){
+  if(!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  if(currentSpeakBtn && currentSpeakBtn!==btn) currentSpeakBtn.classList.remove('speaking');
+  if(currentSpeakBtn===btn){ currentSpeakBtn.classList.remove('speaking'); currentSpeakBtn=null; return; }
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='en-US'; u.rate=currentRate; u.pitch=1.0; u.volume=1.0;
+  if(chosenVoice) u.voice=chosenVoice;
+  u.onend=()=>{ if(loop && currentSpeakBtn===btn){ setTimeout(()=>speechSynthesis.speak(makeU(text)),400); } else { btn.classList.remove('speaking'); currentSpeakBtn=null; } };
+  u.onerror=()=>{ btn.classList.remove('speaking'); currentSpeakBtn=null; };
+  function makeU(t){ const v=new SpeechSynthesisUtterance(t); v.lang='en-US'; v.rate=currentRate; v.pitch=1.0; v.volume=1.0; if(chosenVoice) v.voice=chosenVoice; v.onend=u.onend; v.onerror=u.onerror; return v; }
+  btn.classList.add('speaking'); currentSpeakBtn=btn; speechSynthesis.speak(u);
+}
+function bindSpeak(){
+  document.querySelectorAll('[data-speak]').forEach(btn=>{ btn.onclick=()=>speak(btn.dataset.speak,btn); });
+  document.querySelectorAll('[data-done]').forEach(cb=>{
+    cb.onchange=()=>{ done[cb.dataset.done]=cb.checked; localStorage.setItem(STORE,JSON.stringify(done));
+      cb.closest('.card').classList.toggle('done',cb.checked); updateProgress();
+      if(filter==='undone'&&cb.checked) setTimeout(render,250); };
+  });
+}
+window.addEventListener('pagehide',()=>{ try{speechSynthesis.cancel();}catch(e){} });
+document.getElementById('fAll').onclick=function(){filter='all';this.classList.add('active');document.getElementById('fUndone').classList.remove('active');render();};
+document.getElementById('fUndone').onclick=function(){filter='undone';this.classList.add('active');document.getElementById('fAll').classList.remove('active');render();};
+document.getElementById('reset').onclick=function(){ if(confirm('音読の進捗をすべてリセットしますか？')){ done={}; localStorage.removeItem(STORE); render(); } };
+render();
+</script>
+</body>
+</html>

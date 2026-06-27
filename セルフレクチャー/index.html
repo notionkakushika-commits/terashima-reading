@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>セルフレクチャー｜読解メソッド</title>
+<style>
+  :root{--brand:#2d3a8c; --brand2:#3f51b5; --ink:#1f2330; --rule:#e2e0ea; --todo:#bcbccb;}
+  *{box-sizing:border-box;}
+  body{margin:0; background:#f4f4f8; color:var(--ink);
+    font-family:'Hiragino Mincho ProN','Yu Mincho',serif; padding:26px 14px;}
+  .wrap{max-width:780px; margin:0 auto;}
+  header{border-bottom:2px solid var(--brand); padding-bottom:12px; margin-bottom:8px;}
+  h1{font-size:22px; color:var(--brand); margin:0;}
+  .sub{font-size:13.5px; color:#7a7f95; margin-top:6px;}
+  .lead{font-size:13px; color:#8a8fa6; margin:10px 2px 4px;}
+  .prog{font-size:13.5px; color:#666; margin:10px 2px 18px;}
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(86px,1fr)); gap:10px;}
+  a.cell, span.cell{display:flex; align-items:center; justify-content:center; height:58px;
+    border-radius:10px; text-decoration:none; font-size:17px; font-weight:700;
+    background:#fff; box-shadow:0 1px 4px rgba(0,0,0,.08); border:1.5px solid var(--rule);}
+  a.cell{color:var(--brand); border-color:var(--brand2);}
+  a.cell:hover{background:#eef0fb;}
+  span.cell{color:var(--todo); background:#faf9fc;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div style="margin-bottom:10px"><a href="../index.html" style="color:var(--brand);font-size:13px;font-weight:700;text-decoration:none">← 学習ハブに戻る</a></div>
+  <header><h1>セルフレクチャー　No.1–50</h1></header>
+  <div class="sub">寺島よしき Intensive Reading ／ 読解メソッド ── 先生ならどこを説明するか（読みの急所）＋和訳・音声</div>
+  <p class="lead">英文の「急所」だけを色つき下線で示し、自分で説明を再現する練習。各ページに音声つき。</p>
+  <div class="prog" id="prog">全50問</div>
+  <div class="grid" id="grid"></div>
+</div>
+<script>
+  const grid=document.getElementById('grid');
+  for(let n=1;n<=50;n++){
+    const id=String(n).padStart(2,'0');
+    const a=document.createElement('a');
+    a.className='cell'; a.href='No'+id+'.html'; a.textContent='No.'+n;
+    grid.appendChild(a);
+  }
+</script>
+</body>
+</html>

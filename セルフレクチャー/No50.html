@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>No.50 セルフレクチャー｜読解メソッド</title>
+<style>
+  :root{
+    --ink:#1f2330; --sub:#566677; --rule:#e2e0ea;
+    --brand:#2d3a8c; --brand2:#3f51b5; --accent:#0e7c86;
+    --hi1:#e8edff; --hi2:#e6f6f4; --hi3:#fff1e6; --hi4:#fdeaf0;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0; background:#f4f4f8; color:var(--ink);
+    font-family:'Hiragino Mincho ProN','Yu Mincho',serif; padding:24px 14px; -webkit-text-size-adjust:100%;}
+  .sheet{max-width:840px; margin:0 auto; background:#fff; border-radius:12px;
+    box-shadow:0 2px 16px rgba(0,0,0,.10); padding:30px 34px 38px;}
+  header{border-bottom:2px solid var(--brand); padding-bottom:12px; margin-bottom:18px;
+    display:flex; align-items:baseline; justify-content:space-between;}
+  header h1{font-size:22px; color:var(--brand); margin:0; font-weight:700;}
+  header .tag{font-size:12.5px; color:#8a8fa6; letter-spacing:.04em;}
+
+  .lead{font-size:13px; color:#7a7f95; margin:0 0 14px;}
+
+  /* 英文 */
+  .en{font-family:'Georgia','Times New Roman',serif; font-size:24px; line-height:1.8;
+    color:#222; background:#fbfbfe; border:1px solid var(--rule); border-radius:10px; padding:18px 20px;}
+  .en .h1{border-bottom:2.5px solid var(--brand2);}
+  .en .h2{border-bottom:2.5px solid var(--accent);}
+  .en .h3{border-bottom:2.5px solid #c46a10;}
+  .en .h4{border-bottom:2.5px solid #c0356b;}
+  .en mark{background:transparent; color:inherit; padding:0 1px;}
+
+  /* 音声 */
+  .audio{margin:14px 0 4px;}
+  .audio .speak-btn{display:inline-flex; align-items:center; gap:6px; background:var(--brand);
+    color:#fff; border:none; border-radius:24px; padding:10px 20px; font-size:15px; font-weight:700;
+    cursor:pointer; font-family:inherit; box-shadow:0 2px 6px rgba(45,58,140,.25); transition:all .15s;}
+  .audio .speak-btn:hover{background:#222d72; transform:translateY(-1px);}
+  .audio .speak-btn.speaking{background:#c0356b; animation:pulse 1.2s infinite;}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(192,53,107,.5)}50%{box-shadow:0 0 0 12px rgba(192,53,107,0)}}
+  .voice-control{display:flex; align-items:center; gap:8px; margin-top:10px; flex-wrap:wrap;
+    padding:8px 12px; background:#f0f2fb; border-radius:8px; font-size:12px;}
+  .voice-control label{color:var(--brand); font-weight:700;}
+  .voice-control select{flex:1; min-width:160px; padding:6px 8px; border:1px solid var(--rule);
+    border-radius:5px; background:#fff; font-family:inherit; font-size:12px;}
+  .voice-control input[type=range]{width:90px;}
+  .voice-control .rate-val{font-weight:700; color:var(--brand); min-width:40px; text-align:right;}
+
+  .sec{font-size:15px; color:var(--brand); font-weight:700; margin:26px 0 12px;
+    display:flex; align-items:center; gap:8px;}
+  .sec::before{content:""; width:6px; height:18px; background:var(--brand2); border-radius:3px; display:inline-block;}
+
+  /* 注目ポイント */
+  .pt{border:1px solid var(--rule); border-left:5px solid var(--brand2); border-radius:9px;
+    padding:14px 16px; margin:0 0 12px; background:#fcfcff;}
+  .pt.c1{border-left-color:var(--brand2);}
+  .pt.c2{border-left-color:var(--accent);}
+  .pt.c3{border-left-color:#c46a10;}
+  .pt.c4{border-left-color:#c0356b;}
+  .pt .frag{font-family:'Georgia',serif; font-size:17px; color:#1a1a1a; font-weight:700; margin-bottom:3px;}
+  .pt .lbl{display:inline-block; font-size:11.5px; font-weight:700; color:#fff; border-radius:4px;
+    padding:2px 8px; margin-bottom:6px; letter-spacing:.03em;}
+  .pt.c1 .lbl{background:var(--brand2);} .pt.c2 .lbl{background:var(--accent);}
+  .pt.c3 .lbl{background:#c46a10;} .pt.c4 .lbl{background:#c0356b;}
+  .pt .exp{font-size:15.5px; line-height:1.75; color:#333;}
+  .pt .exp b{color:var(--brand);}
+
+  .ja{font-size:19.5px; line-height:1.85; color:#15171f;
+    background:#f6f7fc; border-radius:10px; padding:16px 18px; border:1px solid var(--rule);}
+
+  /* ナビ */
+  .nav{display:flex; justify-content:space-between; gap:10px; max-width:840px; margin:16px auto 0;}
+  .nav a{flex:1; text-align:center; padding:13px 0; border-radius:10px; text-decoration:none;
+    font-size:15.5px; font-weight:700; background:#fff; color:var(--brand);
+    box-shadow:0 1px 4px rgba(0,0,0,.08); border:1.5px solid var(--rule);}
+  .nav a:hover{background:#f0f2fb;}
+  .nav a.home{flex:0 0 32%;}
+  .nav a.disabled{color:#cfcdd9; pointer-events:none; background:#faf9fc; box-shadow:none;}
+  .book{font-size:11.5px; color:#9a9fb5; font-weight:600; margin-top:3px; letter-spacing:.02em;}
+
+  /* 薬袋⇔登木 切替 */
+  .switch{display:flex; gap:8px; margin:12px 0 6px;}
+  .switch a, .switch span{flex:1; text-align:center; padding:9px 8px; border-radius:9px;
+    font-size:13.5px; font-weight:700; text-decoration:none; border:1.5px solid #e0ddd6; background:#fff;}
+  .switch .yk{color:#7a1f1c;} .switch .nb{color:#2d3a8c;}
+  .switch .active{background:#f6f1ea; border-color:currentColor;}
+  .switch a:hover{background:#f3f3f3;}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <header>
+    <div>
+      <h1>No.50　セルフレクチャー</h1>
+      <div class="book">寺島よしき Intensive Reading</div>
+    </div>
+    <span class="tag">読解メソッド</span>
+  </header>
+  <div class="switch"><a class="yk" href="../薬袋解答/No50.html">← 薬袋｜構造</a><span class="nb active">登木｜意味・論理</span></div>
+
+
+  <p class="lead">「先生ならどこを説明するか」── 読みの急所だけを取り出して自分で再現する練習。</p>
+
+  <div class="en">
+    Almost every evening we see <mark class="h1">news items on environmental destruction</mark> <mark class="h3">followed by</mark> <mark class="h2">cheery commercials for luxury goods.</mark>
+  </div>
+
+  <div class="audio">
+    <button class="speak-btn" data-speak="Almost every evening we see news items on environmental destruction followed by cheery commercials for luxury goods.">🔊 英文を読み上げ</button>
+    <div class="voice-control">
+      <label for="voiceSelect">音声</label>
+      <select id="voiceSelect"><option>読み込み中...</option></select>
+      <label for="rateSlider">速度</label>
+      <input type="range" id="rateSlider" min="0.6" max="1.2" step="0.05" value="0.92">
+      <span class="rate-val" id="rateVal">0.92×</span>
+    </div>
+  </div>
+
+  <div class="sec">先生ならここを説明する（注目ポイント）</div>
+
+  <div class="pt c1">
+    <span class="lbl">対立の片側・深刻</span>
+    <div class="frag">news items on environmental destruction</div>
+    <div class="exp">並置される一方＝<b>環境破壊のニュース</b>。<b>destruction</b> という深刻で重い話題。「ほぼ毎晩これを目にする」という<b>日常性</b>がポイント。この後に何が「続く（followed by）」のかに注目させる。</div>
+  </div>
+
+  <div class="pt c3">
+    <span class="lbl">並置の接続（followed by）</span>
+    <div class="frag">followed by</div>
+    <div class="exp"><b>followed by …</b>＝「〜が後に続いて」。news items を後ろから修飾する過去分詞。ここが<b>二つの対照的なもの</b>をつなぐ蝶番。先生は「重い話の<b>直後</b>に何が来るか」を強調する。</div>
+  </div>
+
+  <div class="pt c2">
+    <span class="lbl">皮肉な並置・主張</span>
+    <div class="frag">cheery commercials for luxury goods</div>
+    <div class="exp">続くもう一方＝<b>高級品の陽気なCM</b>。<b>cheery（陽気な）</b>が environmental destruction（環境破壊）と<b>正反対のトーン</b>。深刻⇔陽気、破壊⇔消費という<b>皮肉な並置</b>。「危機を嘆きながら浪費を煽る」現代社会の矛盾を、筆者は対比だけで突きつける。</div>
+  </div>
+
+  <div class="sec">和訳</div>
+  <div class="ja">ほとんど毎晩のように、私たちは環境破壊についてのニュースを目にし、その後に高級品を売り込む陽気なコマーシャルが続くのを目にするのである。</div>
+</div>
+
+<script>
+(function(){
+  let currentSpeakBtn=null, allVoices=[], chosenVoice=null, currentRate=0.92;
+  const VOICE_PRIORITY=[
+    /Ava \(Premium\)/i,/Ava \(Enhanced\)/i,/Allison \(Premium\)/i,/Allison \(Enhanced\)/i,
+    /Samantha \(Premium\)/i,/Samantha \(Enhanced\)/i,/Microsoft Aria.*Online.*Neural/i,
+    /Microsoft.*Neural/i,/Google US English/i,/Google UK English Female/i,
+    /Samantha/i,/Ava/i,/Allison/i,/Karen/i,/Daniel/i,/Alex/i,
+  ];
+  function loadVoices(){
+    allVoices=speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.toLowerCase().startsWith('en'));
+    if(allVoices.length===0) return;
+    let bestIdx=-1,bestScore=999;
+    allVoices.forEach((v,i)=>{
+      for(let p=0;p<VOICE_PRIORITY.length;p++){
+        if(VOICE_PRIORITY[p].test(v.name)&&p<bestScore){bestScore=p;bestIdx=i;break;}
+      }
+    });
+    if(bestIdx===-1) bestIdx=0;
+    chosenVoice=allVoices[bestIdx];
+    const sel=document.getElementById('voiceSelect'); sel.innerHTML='';
+    allVoices.forEach((v,i)=>{
+      const pre=/(Premium|Enhanced|Neural|Google|Online)/i.test(v.name);
+      const opt=document.createElement('option');
+      opt.value=i; opt.textContent=v.name+(pre?' ⭐':'');
+      if(i===bestIdx) opt.selected=true; sel.appendChild(opt);
+    });
+  }
+  if('speechSynthesis' in window){ loadVoices(); speechSynthesis.onvoiceschanged=loadVoices; }
+  document.getElementById('voiceSelect').addEventListener('change',e=>{
+    const idx=parseInt(e.target.value); if(!isNaN(idx)&&allVoices[idx]) chosenVoice=allVoices[idx];
+  });
+  const rateSlider=document.getElementById('rateSlider'), rateVal=document.getElementById('rateVal');
+  rateSlider.addEventListener('input',e=>{ currentRate=parseFloat(e.target.value); rateVal.textContent=currentRate.toFixed(2)+'×'; });
+  function speak(text,btn){
+    if(!('speechSynthesis' in window)) return;
+    speechSynthesis.cancel();
+    if(currentSpeakBtn) currentSpeakBtn.classList.remove('speaking');
+    if(currentSpeakBtn===btn){ currentSpeakBtn=null; return; }
+    const u=new SpeechSynthesisUtterance(text);
+    u.lang='en-US'; u.rate=currentRate; u.pitch=1.0; u.volume=1.0;
+    if(chosenVoice) u.voice=chosenVoice;
+    u.onend=()=>{ btn.classList.remove('speaking'); currentSpeakBtn=null; };
+    u.onerror=()=>{ btn.classList.remove('speaking'); currentSpeakBtn=null; };
+    btn.classList.add('speaking'); currentSpeakBtn=btn; speechSynthesis.speak(u);
+  }
+  document.querySelectorAll('[data-speak]').forEach(btn=>{
+    btn.addEventListener('click',()=>speak(btn.dataset.speak,btn));
+  });
+  window.addEventListener('pagehide',()=>{ try{speechSynthesis.cancel();}catch(e){} });
+})();
+</script>
+
+<nav class="nav">
+  <a class="prev" href="No49.html">← 前</a>
+  <a class="home" href="index.html">■ 一覧</a>
+  <a class="next disabled">後 →</a>
+</nav>
+</body>
+</html>
